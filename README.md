@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36281358/README.md)
 # SIEM Brute-Force Detection & File Integrity Monitoring
 
 A home-lab SIEM project built with **Wazuh** to detect SSH brute-force

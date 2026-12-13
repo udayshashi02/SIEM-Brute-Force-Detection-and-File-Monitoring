@@ -1,0 +1,42 @@
+<!--
+  Custom Wazuh detection rules for brute-force SSH detection
+  Author: Uday Shirke
+  File: /var/ossec/etc/rules/local_rules.xml
+-->
+
+<group name="local,syslog,sshd,">
+
+  <!--
+    Rule 100100: Brute-force detection
+    Fires when rule 60122 (single failed authentication) occurs
+    3 or more times within a 60 second window from the same source.
+  -->
+  <rule id="100100" level="10" frequency="3" timeframe="60">
+    <if_matched_sid>60122</if_matched_sid>
+    <description>Multiple authentication failures from same source - possible brute force attack</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failures,brute_force,</group>
+  </rule>
+
+  <!--
+    Optional extension (not yet deployed in this lab run):
+    Raises severity further if a successful login follows
+    a brute-force pattern from the same account within 2 minutes.
+    Requires chaining to the successful-logon rule id used by
+    your ruleset (e.g. 60200) and a same_source_ip / same_user
+    match once source IP attribution is available.
+  -->
+  <!--
+  <rule id="100101" level="12" frequency="1" timeframe="120">
+    <if_matched_sid>100100</if_matched_sid>
+    <description>Successful login following brute-force attack - possible compromise</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_success,brute_force,</group>
+  </rule>
+  -->
+
+</group>
