@@ -19,12 +19,12 @@ targeted account occurred shortly after the attack began.
 
 | Component | Detail |
 |---|---|
-| Wazuh Manager | 172.20.10.4, Wazuh 4.14.10 OVA |
-| Target host | Windows VM "UDAY", 172.20.10.3, OpenSSH Server + Wazuh agent |
-| Attacker host | Kali Linux, 172.20.10.2, Hydra v9.5 |
+| Wazuh Manager | 172.20.10.4, Wazuh 4.14.10 OVA (VM) |
+| Target host | Physical Windows host laptop "UDAY", 172.20.10.3, OpenSSH Server + Wazuh agent (not a VM — same machine also used to access the Wazuh dashboard) |
+| Attacker host | Kali Linux (VM), 172.20.10.2, Hydra v9.5 |
 | Target account | `uday` (local Windows account) |
 | Attack tool | THC-Hydra, SSH module |
-| Network | Isolated lab subnet, bridged adapter |
+| Network | Lab subnet, VMware host-only network |
 
 ## 3. Timeline
 

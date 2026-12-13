@@ -6,10 +6,10 @@ rule and a full incident report.
 
 ## Lab Architecture
 
-- **Wazuh Manager**: Wazuh OVA, v4.14.10 — 172.20.10.4
-- **Target**: Windows VM running OpenSSH Server + Wazuh agent — 172.20.10.3
-- **Attacker**: Kali Linux VM running Hydra — 172.20.10.2
-- Network: Bridged adapter, isolated lab subnet (172.20.10.0/28)
+- **Wazuh Manager**: Wazuh OVA, v4.14.10 (VM) — 172.20.10.4
+- **Attacker**: Kali Linux (VM) running Hydra — 172.20.10.2
+- **Target**: physical Windows host laptop running OpenSSH Server + Wazuh agent — 172.20.10.3 (not a VM — the host laptop was also used to browse the Wazuh dashboard)
+- Network: VMware host-only network, lab subnet 172.20.10.0/28
 
 ![Architecture Diagram](architecture/network-diagram.png)
 
